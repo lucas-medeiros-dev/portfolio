@@ -91,7 +91,7 @@ const q=new URLSearchParams(location.search).get('lang'); if(q) lang=q;
 function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){};render()}
 function go(h){location.hash=h; window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
-function links(u){return `<a class="btn p" href="mailto:lucasmedeiros58@gmail.com">✉ ${u.contact}</a><a class="btn" href="https://www.linkedin.com/in/lucasmdeiross/" target="_blank" rel="noopener">in LinkedIn</a><a class="btn" href="/Lucas_Medeiros_${lang==='pt'?'PT':'EN'}.pdf" target="_blank">↓ ${u.cv}</a>`}
+function links(u){return `<a class="btn p" href="mailto:lucasmedeiros58@gmail.com">✉ ${u.contact}</a><a class="btn" href="https://www.linkedin.com/in/lucasmdeiross/" target="_blank" rel="noopener">in LinkedIn</a><a class="btn" href="/Lucas%20Medeiros%20(${lang==='pt'?'PT':'EN'}).pdf" download="Lucas Medeiros (${lang==='pt'?'PT':'EN'}).pdf" target="_blank">↓ ${u.cv}</a>`}
 function render(){
  document.documentElement.lang=lang;
  document.getElementById('b-en').className=lang==='en'?'on':'';document.getElementById('b-pt').className=lang==='pt'?'on':'';
