@@ -69,13 +69,14 @@ header.top .wrap{display:flex;justify-content:space-between;align-items:center;h
 .backl{display:inline-block;margin-top:24px;color:#2a8c82;font-weight:600;cursor:pointer}
 .foot2{color:#9aa1a9;font-size:12px;margin-top:10px}
 footer{padding:40px 0 60px;color:#6a727c;font-size:13px;border-top:1px solid #e3e6ea;margin-top:50px}
-.view img.shot{max-width:100%}
+.view img.shot{max-width:100%}.view svg{max-width:min(100%,560px);height:auto}
 @media(max-width:760px){.hero h1{font-size:34px}.hl{grid-template-columns:1fr}.card{grid-template-columns:1fr}.card .rw{grid-column:1/-1}.card .res{text-align:left;max-width:none}.card .arr{display:none}
- .view{padding:22px 18px}.view [style*="grid-template-columns"],.view .kpis,.view .cols,.view .steps,.view .grid2,.view .grid3{grid-template-columns:1fr!important}
+ .view{padding:22px 18px}.view [style*="grid-template-columns"]:not([style*="1fr auto"]):not([style*="repeat(4"]):not([style*="repeat(5"]),.view .kpis,.view .cols,.view .steps,.view .grid2,.view .grid3{grid-template-columns:1fr!important}
  .hl{gap:8px}.hl div{display:flex;align-items:center;gap:14px;padding:12px 14px}.hl b{font-size:20px;width:118px;flex-shrink:0}.hl span{font-size:13px;line-height:1.4}
  .hero{padding:32px 0 8px}.hero h1{font-size:30px}.hero p{font-size:15px}.sec{margin-top:28px}
  .view .kpis{gap:8px!important;margin-top:16px!important}.view .kpi{display:flex!important;align-items:center;gap:12px;padding:10px 12px!important}.view .kpi .n{font-size:19px!important;width:112px;flex-shrink:0}.view .kpi .l{margin:0!important;font-size:12px!important}
- .view .steps{display:none!important}.view{font-size:15px}
+ .view .steps{display:none!important}.view [style*="repeat(4"],.view [style*="repeat(5"]{grid-template-columns:1fr 1fr!important}
+ .view{overflow:hidden}.view table{width:100%;font-size:11.5px}.view td,.view th{word-break:normal;overflow-wrap:normal;padding:4px 3px!important}.view [style*="repeat(5"]>*,.view [style*="repeat(4"]>*{min-width:0}.view svg{max-width:100%;height:auto}.view{font-size:15px}
  .view h2{font-size:24px}}
 </style></head><body>
 <header class="top"><div class="wrap"><div class="brand" onclick="go('')">LUCAS MEDEIROS</div><div class="lang"><span class="g">🌐</span><button id="b-en" onclick="setLang('en')"><span class="l">English</span><span class="s">EN</span></button><button id="b-pt" onclick="setLang('pt')"><span class="l">Português</span><span class="s">PT</span></button></div></div></header>
