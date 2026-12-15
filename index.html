@@ -58,9 +58,9 @@ header.top .wrap{display:flex;justify-content:space-between;align-items:center;h
 .hl div{background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:18px}.hl b{display:block;font:700 28px "Inter Tight",Inter;color:#2a8c82}
 .hl span{color:#3c434b;font-size:14px}
 .list{display:grid;gap:12px}
-.card{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:18px 20px;cursor:pointer;transition:.15s}
+.card{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:18px 20px;cursor:pointer;transition:.15s}
 .card:hover{border-color:#2a8c82;transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,0,0,.05)}
-.card .num{font:700 24px "Inter Tight",Inter;color:#2a8c82}.card .t{font-weight:600;font-size:16px}.card .c{color:#6a727c;font-size:13px}
+.card .k{font:600 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:#2a8c82;margin-bottom:4px}.card .num{font:700 24px "Inter Tight",Inter;color:#2a8c82}.card .t{font-weight:600;font-size:16px}.card .c{color:#6a727c;font-size:13px}
 .card .res{font-size:13px;color:#3c434b;max-width:260px;text-align:right}.card .arr{color:#2a8c82;font-size:20px;margin-left:8px}
 .view{background:#fff;border:1px solid #e3e6ea;border-radius:16px;padding:32px 36px;margin:24px 0}
 .view .tag{margin-top:0}.view h2{font-size:30px}.view .sub{font-size:16px}
@@ -70,8 +70,12 @@ header.top .wrap{display:flex;justify-content:space-between;align-items:center;h
 .foot2{color:#9aa1a9;font-size:12px;margin-top:10px}
 footer{padding:40px 0 60px;color:#6a727c;font-size:13px;border-top:1px solid #e3e6ea;margin-top:50px}
 .view img.shot{max-width:100%}
-@media(max-width:760px){.hero h1{font-size:34px}.hl{grid-template-columns:1fr}.card{grid-template-columns:40px 1fr}.card .rw{grid-column:1/-1}.card .res{text-align:left;max-width:none}.card .arr{display:none}
+@media(max-width:760px){.hero h1{font-size:34px}.hl{grid-template-columns:1fr}.card{grid-template-columns:1fr}.card .rw{grid-column:1/-1}.card .res{text-align:left;max-width:none}.card .arr{display:none}
  .view{padding:22px 18px}.view [style*="grid-template-columns"],.view .kpis,.view .cols,.view .steps,.view .grid2,.view .grid3{grid-template-columns:1fr!important}
+ .hl{gap:8px}.hl div{display:flex;align-items:center;gap:14px;padding:12px 14px}.hl b{font-size:20px;width:118px;flex-shrink:0}.hl span{font-size:13px;line-height:1.4}
+ .hero{padding:32px 0 8px}.hero h1{font-size:30px}.hero p{font-size:15px}.sec{margin-top:28px}
+ .view .kpis{gap:8px!important;margin-top:16px!important}.view .kpi{display:flex!important;align-items:center;gap:12px;padding:10px 12px!important}.view .kpi .n{font-size:19px!important;width:112px;flex-shrink:0}.view .kpi .l{margin:0!important;font-size:12px!important}
+ .view .steps{display:none!important}.view{font-size:15px}
  .view h2{font-size:24px}}
 </style></head><body>
 <header class="top"><div class="wrap"><div class="brand" onclick="go('')">LUCAS MEDEIROS</div><div class="lang"><span class="g">🌐</span><button id="b-en" onclick="setLang('en')"><span class="l">English</span><span class="s">EN</span></button><button id="b-pt" onclick="setLang('pt')"><span class="l">Português</span><span class="s">PT</span></button></div></div></header>
@@ -98,7 +102,7 @@ function render(){
  } else {
   app.innerHTML=`<section class="hero"><div class="k">Portfolio</div><h1>Lucas Medeiros</h1><div class="r">${u.role}</div><p>${d.intro}</p><div class="btns">${links(u)}</div></section>
   <section class="sec"><h4>${u.thirty}</h4><div class="hl">${u.hl.map(h=>`<div><b>${h[0]}</b><span>${h[1]}</span></div>`).join('')}</div></section>
-  <section class="sec"><h4>${u.cases}</h4><div class="list">${d.index.map((r,i)=>`<div class="card" onclick="go('case/${i+1}')"><div class="num">${r[0]==='+'?'+':r[0]}</div><div><div class="t">${r[1]}</div><div class="c">${r[2]}</div></div><div class="rw" style="display:flex;align-items:center"><div class="res">${r[3]}</div><span class="arr">→</span></div></div>`).join('')}</div></section>`;
+  <section class="sec"><h4>${u.cases}</h4><div class="list">${d.index.map((r,i)=>`<div class="card" onclick="go('case/${i+1}')"><div><div class="k">${r[0]==='+'?'+':r[0]} · ${r[2]}</div><div class="t">${r[1]}</div></div><div class="rw" style="display:flex;align-items:center"><div class="res">${r[3]}</div><span class="arr">→</span></div></div>`).join('')}</div></section>`;
  }
  document.getElementById('ft').innerHTML=`${d.privacy}<br><br>lucasmedeiros58@gmail.com · <a href="https://www.linkedin.com/in/lucasmdeiross/" style="color:inherit">linkedin.com/in/lucasmdeiross</a> · <a href="/Lucas_Medeiros_Portfolio.pdf" style="color:inherit">${u.pf}</a>`;
 }
