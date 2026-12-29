@@ -71,10 +71,10 @@ li:before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;bord
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tiles div{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--text)}.tiles b{display:block;font-size:22px;color:var(--ink);line-height:1.25}
 .at{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #eef0f2;padding:9px 0;font-size:14.5px}.at:first-of-type{margin-top:12px}
 .red{color:var(--red)!important;font-weight:600}.amb{color:#8a6500!important;font-weight:600}
-details{border-top:1px solid var(--line);margin-top:26px}
-summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:48px;display:flex;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}
-summary:after{content:"↓";margin-left:7px}details[open] summary:after{content:"↑"}
-details h3{margin-top:18px}details>h3:first-of-type{margin-top:4px}.det{max-width:720px}
+details{margin-top:26px}
+summary{cursor:pointer;background:#e3f1ef;border:1.5px solid var(--fill);border-radius:12px;color:#1b665d;font-weight:700;font-size:16.5px;min-height:54px;padding:0 16px;display:flex;align-items:center;justify-content:center;list-style:none;transition:.15s}summary:hover{background:#d3e9e6}details .less,details[open] .more{display:none}details[open] .less{display:inline}summary::-webkit-details-marker{display:none}
+summary:after{content:"↓";margin-left:9px;font-size:19px}details[open] summary:after{content:"↑"}
+details h3{margin-top:18px}.det{padding-top:6px}.det{max-width:720px}
 .det img{width:100%;border:1px solid var(--line);border-radius:10px;display:block;margin-top:12px}.cap{font-size:13.5px;color:var(--muted);margin-top:6px}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}.chip{font-size:13px;border:1px solid var(--line);border-radius:30px;padding:3px 11px;color:var(--text)}
 .cta{background:var(--ink);color:#fff;border-radius:16px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
@@ -129,7 +129,7 @@ pt:{role:'Sales & Revenue Operations',avail:'São Paulo · disponível agora',
  h:'Acho o que trava o time de vendas e resolvo com dados, CRM e IA.',
  p:'3+ anos em times de vendas B2B · Inglês C1',
  talk:'Vamos conversar',cv:'Currículo',cvf:'PT',proj:'Projetos',back:'← Todos os projetos',prev:'← Anterior',next:'Próximo →',
- prob:'O problema',did:'O que eu fiz',chg:'O que mudou',more:'Ver detalhes do projeto',learn:'O que aprendi',
+ prob:'O problema',did:'O que eu fiz',chg:'O que mudou',more:'Ver mais detalhes',less:'Mostrar menos',learn:'O que aprendi',
  ctaT:'Quer conversar sobre isso?',ctaP:'Meu e-mail é '+MAIL,
  foot:'Os resultados são reais. As telas e tabelas usam dados fictícios, sem nomes de clientes ou colegas.',
  c:{
@@ -199,7 +199,7 @@ en:{role:'Sales & Revenue Operations',avail:'São Paulo · available now',
  h:'I find what slows a sales team down and fix it with data, CRM and AI.',
  p:'3+ years in B2B sales teams · English C1',
  talk:'Let’s talk',cv:'Résumé',cvf:'EN',proj:'Projects',back:'← All projects',prev:'← Previous',next:'Next →',
- prob:'The problem',did:'What I did',chg:'What changed',more:'See project details',learn:'What I learned',
+ prob:'The problem',did:'What I did',chg:'What changed',more:'See more details',less:'Show less',learn:'What I learned',
  ctaT:'Want to talk about this?',ctaP:'My email is '+MAIL,
  foot:'The results are real. Screens and tables use fictional data, with no client or colleague names.',
  c:{
@@ -281,7 +281,7 @@ const home=u=>`<section class="hero"><div class="who">${FOTO?`<img class="ph" sr
 const page=(u,i)=>{const c=u.c[i],n=ORDER.indexOf(i),a=ORDER[n-1],b=ORDER[n+1];
  return `<a class="back" href="#">${u.back}</a><article class="view"><div class="k">${c.k}${tag(c)}</div><h2>${c.t}</h2><p class="sub">${c.sub}</p>
  <div class="cols"><div class="side">${c.v}</div><div class="main"><h3>${u.prob}</h3><p>${c.prob}</p><h3>${u.did}</h3>${li(c.did)}<h3>${u.chg}</h3><div class="big"><b>${c.big}</b><span>${c.chg}</span></div></div></div>
- <details><summary>${u.more}</summary><div class="det">${c.det}${c.learn?`<h3>${u.learn}</h3><p>${c.learn}</p>`:''}<div class="chips">${c.chips.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div></details></article>
+ <details><summary><span class="more">${u.more}</span><span class="less">${u.less}</span></summary><div class="det">${c.det}${c.learn?`<h3>${u.learn}</h3><p>${c.learn}</p>`:''}<div class="chips">${c.chips.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div></details></article>
  <div class="cta"><div><b>${u.ctaT}</b><p>${u.ctaP}</p></div>${btns(u)}</div>
  <div class="nav">${a?`<a href="#case/${a}">${u.prev}</a>`:'<span></span>'}${b?`<a href="#case/${b}">${u.next}</a>`:'<span></span>'}</div>`};
 function render(){
