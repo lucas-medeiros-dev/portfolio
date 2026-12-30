@@ -46,6 +46,9 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;heigh
 .f:hover{border-color:var(--fill);box-shadow:0 6px 20px rgba(0,0,0,.05)}
 .f svg{width:100%;height:150px;background:var(--soft);border-radius:12px;display:block;margin-bottom:18px;padding:14px 0}
 .co{color:var(--muted);font-size:13.5px}.f .co{margin-top:12px}
+.w{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 26px 16px 16px;text-decoration:none;display:grid;grid-template-columns:292px 1fr;gap:26px;align-items:center;transition:.15s}
+.w:hover{border-color:var(--fill);box-shadow:0 6px 20px rgba(0,0,0,.05)}
+.w svg{width:100%;height:176px;background:var(--soft);border-radius:12px;display:block;padding:14px 0}.w .t{font-size:21px;margin-top:8px}.w .chips{margin-top:14px}
 .rows{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .row{display:flex;align-items:center;gap:14px;min-height:58px;padding:8px 22px;border-top:1px solid #eef0f2;text-decoration:none;font-weight:600;line-height:1.3;transition:.15s}.row:first-child{border-top:0}.row:hover{background:#eef6f5}
 .row>span:first-child{text-wrap:balance}.row .co{margin-left:auto;font-weight:400;white-space:nowrap}.row:after{content:"→";color:var(--acc)}
@@ -88,7 +91,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 44px;colo
 @media(max-width:760px){
 .hero{padding:22px 0 0}.ph{width:66px;height:66px;font-size:23px}.nm{font-size:18px}.rl{font-size:15px}
 .hero h1{font-size:25px;margin:16px 0 8px}.btns{margin-top:16px}.btns{gap:7px}.hero .btn{padding:0 12px;font-size:14.5px}
-.lbl{margin:26px 0 12px}.top{grid-template-columns:1fr;gap:12px}.f{display:grid;grid-template-columns:92px 1fr;column-gap:14px;padding:14px;align-items:center}.f svg{height:88px;margin:0;padding:7px 0}.t{font-size:17.5px}.r{font-size:14.5px;margin-top:5px}.f .co{margin-top:7px}.row{padding:8px 16px;gap:10px;font-size:15.5px}.row .co{font-size:12.5px}
+.lbl{margin:26px 0 12px}.top{grid-template-columns:1fr;gap:12px}.f{display:grid;grid-template-columns:92px 1fr;column-gap:14px;padding:14px;align-items:center}.f svg{height:88px;margin:0;padding:7px 0}.t{font-size:17.5px}.r{font-size:14.5px;margin-top:5px}.f .co{margin-top:7px}.w{grid-template-columns:1fr;gap:14px;padding:14px 14px 18px}.w svg{height:120px}.w .t{font-size:18.5px}.row{padding:8px 16px;gap:10px;font-size:15.5px}.row .co{font-size:12.5px}
 .view{padding:20px 18px}.view h2{font-size:25px}.sub{font-size:16px}.cols{grid-template-columns:1fr;gap:22px;margin-top:18px}.two{grid-template-columns:1fr}.cols .side{order:0}.cta{padding:20px 18px}
 }
 @media(max-width:350px){.hero .btn{padding:0 9px;font-size:13.5px}}
@@ -125,14 +128,14 @@ const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const tag=c=>c.tag?` <span class="tag"><i></i>${c.tag}</span>`:'';
 const lead=a=>a.map(([n,e,t,c])=>`<div class="rowx ld"><div><b>${n}</b><span>${e}</span></div><span class="pill ${c}">${t}</span></div>`).join('');
 
-/* Ordem na página: os 3 primeiros ficam em destaque. Os números são os mesmos dos links antigos (#case/1 a #case/6). */
-const ORDER=[3,5,1,7,2,4,6];
+/* Ordem na página: os 3 primeiros ficam em destaque, o 4º é o projeto pessoal e o resto vira lista. Os números são os mesmos dos links antigos (#case/1 a #case/6). */
+const ORDER=[3,5,1,6,7,2,4];
 
 const T={
 pt:{role:'Sales & Revenue Operations',avail:'São Paulo · Disponível agora',
  h:'Acho o que trava o time de vendas e resolvo com dados, CRM e IA.',
  p:'3+ anos em times de vendas B2B · Inglês C1',
- talk:'Vamos conversar',cv:'Currículo',cvf:'PT',proj:'Principais projetos',oth:'Outros projetos',back:'← Todos os projetos',prev:'← Anterior',next:'Próximo →',
+ talk:'Vamos conversar',cv:'Currículo',cvf:'PT',proj:'Principais projetos',oth:'Outros projetos',mine:'Projeto pessoal',back:'← Todos os projetos',prev:'← Anterior',next:'Próximo →',
  prob:'O problema',did:'O que eu fiz',chg:'O que mudou',dlv:'O que entreguei',more:'Ver mais detalhes',less:'Mostrar menos',learn:'O que aprendi',
  ctaT:'Quer conversar sobre isso?',ctaP:'Meu e-mail é '+MAIL,
  foot:'Os resultados são reais. As telas e tabelas usam dados fictícios, sem nomes de clientes ou colegas.',
@@ -190,19 +193,19 @@ pt:{role:'Sales & Revenue Operations',avail:'São Paulo · Disponível agora',
   det:`<h3>O que entrava na conta</h3>${li(['Receita de implementação, do time e de parceiros.','Receita recorrente, já descontados os cancelamentos esperados.','Horas vendidas, datas e status de cada projeto.','Capacidade de 3 papéis: consultores de solução, gerentes de projeto e consultores técnicos.'])}`,
   learn:'Meta de receita e capacidade do time precisam estar no mesmo lugar. Só assim dá para ver se o plano cabe antes de o mês começar.',
   chips:['Excel','Google Sheets','Salesforce']},
- 6:{k:'Projeto pessoal · 2026',tag:'Em andamento',t:'App de finanças feito com IA',r:'Criado do zero e <b>em uso diário</b>',
+ 6:{k:'Projeto pessoal · 2026',tag:'Em andamento',t:'App de finanças feito com IA',r:'Criado do zero e <b>em uso diário</b>',home:'Criei <b>sozinho, com IA</b>, um app que ajuda a planejar o que vem pela frente. Está no ar, e trabalho nele todos os dias.',
   sub:'É onde pratico, de ponta a ponta, o que faço no trabalho: entender um problema, transformar em regras, medir e entregar.',
   v:box('Como cada mudança é feita','',flow([['Ideia','minha ou dos testes'],['Regras','escritas antes da tela'],['Design','opções lado a lado'],['Teste','um agente usa como se fosse a primeira vez'],['Publicar','só com nota 5 de 5']])),
   prob:'A maioria dos apps de finanças mostra o que você já gastou. Este ajuda a planejar o que vem pela frente.',
   did:['Criei o app sozinho com IA, da ideia até ficar no ar, com login e banco de dados.','Montei um pequeno time de agentes de IA, cada um com seu papel.','Organizo tudo em ciclos de duas semanas, com regras escritas.'],
   dl:1,big:'Em uso diário',chg:'Uso todos os dias. Os primeiros testadores de fora entram no início de 2027.',
-  det:`<h3>O time de agentes de IA</h3>${li(['Produto: regras e prioridades.','Design e textos: telas claras e curtas.','Qualidade: confere os cálculos e testa casos extremos.','Pesquisa: concorrentes e usuários.','Engenharia: código e publicação.'])}`,
-  chips:['Next.js','Supabase','Vercel','GitHub','Agentes de IA (Claude)','Trello']}
+  det:`<h3>O time de agentes de IA</h3>${li(['Produto: regras e prioridades.','Design e textos: telas claras e curtas.','Qualidade: confere os cálculos e testa casos extremos.','Pesquisa: concorrentes e usuários.','Engenharia: código e publicação.'])}<h3>As ferramentas</h3>${li(['Supabase: banco de dados e login.','Vercel: deixa o app no ar.','GitHub: guarda o código e cada mudança.','Trello: tarefas e prioridades de cada ciclo.','Notion: histórico e documentação do projeto.'])}`,
+  chips:['IA (Claude)','Next.js','Supabase','Vercel','GitHub','Trello','Notion']}
  }},
 en:{role:'Sales & Revenue Operations',avail:'São Paulo · Available now',
  h:'I find what slows a sales team down and fix it with data, CRM and AI.',
  p:'3+ years in B2B sales teams · English C1',
- talk:'Let’s talk',cv:'Résumé',cvf:'EN',proj:'Main projects',oth:'Other projects',back:'← All projects',prev:'← Previous',next:'Next →',
+ talk:'Let’s talk',cv:'Résumé',cvf:'EN',proj:'Main projects',oth:'Other projects',mine:'Personal project',back:'← All projects',prev:'← Previous',next:'Next →',
  prob:'The problem',did:'What I did',chg:'What changed',dlv:'What I delivered',more:'See more details',less:'Show less',learn:'What I learned',
  ctaT:'Want to talk about this?',ctaP:'My email is '+MAIL,
  foot:'The results are real. Screens and tables use fictional data, with no client or colleague names.',
@@ -260,14 +263,14 @@ en:{role:'Sales & Revenue Operations',avail:'São Paulo · Available now',
   det:`<h3>What went into it</h3>${li(['Implementation revenue, from the team and partners.','Recurring revenue, net of expected cancellations.','Hours sold, dates and status of each project.','Capacity for 3 roles: solution consultants, project managers and technical consultants.'])}`,
   learn:'Revenue targets and team capacity need to live in the same place. Only then can you see whether the plan fits before the month starts.',
   chips:['Excel','Google Sheets','Salesforce']},
- 6:{k:'Personal project · 2026',tag:'Ongoing',t:'A finance app built with AI',r:'Built from scratch and <b>in daily use</b>',
+ 6:{k:'Personal project · 2026',tag:'Ongoing',t:'A finance app built with AI',r:'Built from scratch and <b>in daily use</b>',home:'I built it <b>on my own, with AI</b>, to help people plan ahead. It’s live, and I work on it every day.',
   sub:'Where I practice, end to end, what I do at work: understand a problem, turn it into rules, measure and deliver.',
   v:box('How every change gets made','',flow([['Idea','from me or from testing'],['Rules','written before any screen'],['Design','options side by side'],['Test','an agent uses it like a first-timer'],['Launch','only with a 5 out of 5']])),
   prob:'Most finance apps show what you already spent. This one helps you plan ahead.',
   did:['Built the app on my own with AI, from idea to live, with login and database.','Set up a small team of AI agents, each with a clear role.','Run it in two-week cycles, with written rules.'],
   dl:1,big:'In daily use',chg:'I use it every day. The first outside testers join in early 2027.',
-  det:`<h3>The team of AI agents</h3>${li(['Product: rules and priorities.','Design and writing: short, clear screens.','Quality: checks calculations and tests edge cases.','Research: competitors and users.','Engineering: code and releases.'])}`,
-  chips:['Next.js','Supabase','Vercel','GitHub','AI agents (Claude)','Trello']}
+  det:`<h3>The team of AI agents</h3>${li(['Product: rules and priorities.','Design and writing: short, clear screens.','Quality: checks calculations and tests edge cases.','Research: competitors and users.','Engineering: code and releases.'])}<h3>The tools</h3>${li(['Supabase: database and login.','Vercel: keeps the app live.','GitHub: stores the code and every change.','Trello: tasks and priorities for each cycle.','Notion: project history and documentation.'])}`,
+  chips:['AI (Claude)','Next.js','Supabase','Vercel','GitHub','Trello','Notion']}
  }}
 };
 
@@ -282,7 +285,8 @@ const btns=(u,cv)=>`<div class="btns"><a class="btn${cv?' p':''}" href="mailto:$
 const home=u=>`<section class="hero"><div class="who">${FOTO?`<img class="ph" src="${FOTO}" alt="Lucas Medeiros">`:'<div class="ph" aria-hidden="true">LM</div>'}<div><div class="nm">Lucas Medeiros</div><div class="rl">${u.role}</div><div class="st"><i></i>${u.avail}</div></div></div>
  <h1>${u.h}</h1><p>${u.p}</p>${btns(u,1)}</section>
  <div class="lbl">${u.proj}</div><div class="top">${ORDER.slice(0,3).map(i=>{const c=u.c[i];return `<a class="f" href="#case/${i}">${TH[i]}<div><div class="t">${c.t}</div><div class="r">${c.r}</div><div class="co">${c.k}</div></div></a>`}).join('')}</div>
- <div class="lbl">${u.oth}</div><div class="rows">${ORDER.slice(3).map(i=>{const c=u.c[i];return `<a class="row" href="#case/${i}"><span>${c.t}</span><span class="co">${c.tag?tag(c):c.k.split(' · ')[0]}</span></a>`}).join('')}</div>`;
+ <div class="lbl">${u.mine}</div>${(i=>{const c=u.c[i];return `<a class="w" href="#case/${i}">${TH[i]}<div>${tag(c)}<div class="t">${c.t}</div><div class="r">${c.home}</div><div class="chips">${c.chips.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div></a>`})(ORDER[3])}
+ <div class="lbl">${u.oth}</div><div class="rows">${ORDER.slice(4).map(i=>{const c=u.c[i];return `<a class="row" href="#case/${i}"><span>${c.t}</span><span class="co">${c.tag?tag(c):c.k.split(' · ')[0]}</span></a>`}).join('')}</div>`;
 const page=(u,i)=>{const c=u.c[i],n=ORDER.indexOf(i),a=ORDER[n-1],b=ORDER[n+1];
  return `<a class="back" href="#">${u.back}</a><article class="view"><div class="k">${c.k}${tag(c)}</div><h2>${c.t}</h2><p class="sub">${c.sub}</p>
  <div class="cols"><div class="side">${c.v}</div><div class="main"><h3>${u.prob}</h3><p>${c.prob}</p><h3>${u.did}</h3>${li(c.did)}<h3>${c.dl?u.dlv:u.chg}</h3><div class="big"><b>${c.big}</b><span>${c.chg}</span></div></div></div>
