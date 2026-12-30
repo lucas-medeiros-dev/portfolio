@@ -52,7 +52,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;heigh
 
 .back{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:var(--acc);font-weight:600;text-decoration:none}
 .view{background:#fff;border:1px solid var(--line);border-radius:16px;padding:32px 36px;margin:4px 0 16px}
-.view h2{font-size:32px;margin:4px 0 8px}.sub{color:var(--muted);font-size:17px;max-width:640px}
+.view h2{font-size:32px;margin:4px 0 8px}.sub{color:var(--muted);font-size:17px;max-width:640px;text-wrap:pretty}
 .cols{display:grid;grid-template-columns:1fr 1.05fr;gap:32px;margin-top:24px;align-items:start}
 .cols .side{order:2}
 h3{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;margin:22px 0 6px}.main h3:first-child{margin-top:0}
@@ -74,8 +74,8 @@ li:before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;bord
 details{margin-top:26px}
 summary{cursor:pointer;background:#e3f1ef;border:1.5px solid var(--fill);border-radius:12px;color:#1b665d;font-weight:700;font-size:16.5px;min-height:54px;padding:0 16px;display:flex;align-items:center;justify-content:center;list-style:none;transition:.15s}summary:hover{background:#d3e9e6}details .less,details[open] .more{display:none}details[open] .less{display:inline}summary::-webkit-details-marker{display:none}
 summary:after{content:"↓";margin-left:9px;font-size:19px}details[open] summary:after{content:"↑"}
-details h3{margin-top:18px}.det{padding-top:6px}.det{max-width:720px}
-.det img{width:100%;border:1px solid var(--line);border-radius:10px;display:block;margin-top:12px}.cap{font-size:13.5px;color:var(--muted);margin-top:6px}
+details h3{margin-top:18px}.det{padding-top:6px}.det>:not(.two){max-width:720px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;align-items:start}.bh{font-weight:600;font-size:14.5px;margin:16px 0 10px}.ld{grid-template-columns:1fr auto;padding:8px 0}.ld b{display:block;font-weight:600}.ld div span{color:var(--muted);font-size:13px}.ld:first-of-type{border-top:0}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}.chip{font-size:13px;border:1px solid var(--line);border-radius:30px;padding:3px 11px;color:var(--text)}
 .cta{background:var(--ink);color:#fff;border-radius:16px;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
 .cta b{font-size:19px}.cta p{color:#cdd2d8;font-size:15px}.cta .btns{margin:0}
@@ -86,7 +86,7 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 44px;colo
 .hero{padding:22px 0 0}.ph{width:66px;height:66px;font-size:23px}.nm{font-size:18px}.rl{font-size:15px}
 .hero h1{font-size:25px;margin:16px 0 8px}.btns{margin-top:16px}.btns{gap:7px}.hero .btn{padding:0 12px;font-size:14.5px}
 .lbl{margin:26px 0 12px}.list{grid-template-columns:1fr}.card{padding:14px;gap:14px}.card svg{width:88px;height:76px}.t{font-size:16.5px}
-.view{padding:20px 18px}.view h2{font-size:25px}.sub{font-size:16px}.cols{grid-template-columns:1fr;gap:22px;margin-top:18px}.cols .side{order:0}.cta{padding:20px 18px}
+.view{padding:20px 18px}.view h2{font-size:25px}.sub{font-size:16px}.cols{grid-template-columns:1fr;gap:22px;margin-top:18px}.two{grid-template-columns:1fr}.cols .side{order:0}.cta{padding:20px 18px}
 }
 @media(max-width:350px){.hero .btn{padding:0 9px;font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -120,7 +120,7 @@ const bar=(t,v,w,c)=>`<div class="bar"><div class="h">${t}<b>${v}</b></div><div 
 const flow=a=>`<div class="flow">${a.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div>`;
 const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const tag=c=>c.tag?` <span class="tag"><i></i>${c.tag}</span>`:'';
-const img=(s,alt)=>`<a href="${s}" target="_blank" rel="noopener"><img src="${s}" alt="${alt}" loading="lazy"></a><div class="cap">${alt}</div>`;
+const lead=a=>a.map(([n,e,t,c])=>`<div class="rowx ld"><div><b>${n}</b><span>${e}</span></div><span class="pill ${c}">${t}</span></div>`).join('');
 
 /* Ordem na página. Os números são os mesmos dos links antigos (#case/1 a #case/6). */
 const ORDER=[3,5,1,7,2,4,6];
@@ -130,7 +130,7 @@ pt:{role:'Sales & Revenue Operations',avail:'São Paulo · Disponível agora',
  h:'Acho o que trava o time de vendas e resolvo com dados, CRM e IA.',
  p:'3+ anos em times de vendas B2B · Inglês C1',
  talk:'Vamos conversar',cv:'Currículo',cvf:'PT',proj:'Projetos',back:'← Todos os projetos',prev:'← Anterior',next:'Próximo →',
- prob:'O problema',did:'O que eu fiz',chg:'O que mudou',more:'Ver mais detalhes',less:'Mostrar menos',learn:'O que aprendi',
+ prob:'O problema',did:'O que eu fiz',chg:'O que mudou',dlv:'O que entreguei',more:'Ver mais detalhes',less:'Mostrar menos',learn:'O que aprendi',
  ctaT:'Quer conversar sobre isso?',ctaP:'Meu e-mail é '+MAIL,
  foot:'Os resultados são reais. As telas e tabelas usam dados fictícios, sem nomes de clientes ou colegas.',
  c:{
@@ -149,16 +149,16 @@ pt:{role:'Sales & Revenue Operations',avail:'São Paulo · Disponível agora',
   prob:'O time de vendas trabalhava com planilhas espalhadas, sem um lugar único para leads, retornos e reuniões.',
   did:['Organizei a base de leads com regras e campos padrão.','Criei uma sequência de 9 contatos por ligação, e-mail e WhatsApp.','Treinei a pré-venda e ajudei a levar tudo para o Salesforce, que eu administrava.'],
   big:'Excel → Salesforce',chg:'O processo virou o padrão do time. Ao longo do tempo, treinei 10 pessoas da pré-venda.',
-  det:`<h3>Como era por dentro</h3>${li(['Botões que abriam o e-mail ou o WhatsApp já preenchido.','Área de reuniões que puxava os dados do lead.','Painéis do funil, faltas em reunião e campanhas por região, atualizados por dia ou por mês.','Depois, a maior parte dos relatórios de Marketing e liderança no Looker Studio.'])}${img('dash_clean.png','Painel original em Excel, com dados, nomes e cidades fictícios')}${img('leadtable.png','Base de leads com status, etapa e canal, com dados fictícios')}`,
+  det:`<h3>Como era por dentro</h3>${li(['Botões que abriam o e-mail ou o WhatsApp já preenchido.','Área de reuniões que puxava os dados do lead.','Painéis do funil, faltas em reunião e campanhas por região, atualizados por dia ou por mês.','Depois, a maior parte dos relatórios de Marketing e liderança no Looker Studio.'])}<div class="two">${box('Painel','refeito com dados fictícios',`<div class="tiles"><div><b>1.240</b>leads trabalhados</div><div><b>96</b>reuniões marcadas</div><div><b>7,7%</b>conversão</div><div><b class="red">23%</b>faltas em reunião</div></div><div class="bh">Reuniões por canal</div>`+bar('WhatsApp','44',100)+bar('Ligação','41',93)+bar('E-mail','11',25))}${box('Base de leads','dados fictícios',lead([['Imobiliária A','Etapa 2 · Ligação','Reunião marcada',''],['Imobiliária B','Etapa 3 · WhatsApp','Em andamento','y'],['Imobiliária C','Etapa 5 · E-mail','Em andamento','y'],['Imobiliária D','Etapa 6 · Ligação','Reunião marcada',''],['Imobiliária E','Etapa 9 · E-mail','Fim da sequência','n'],['Imobiliária F','Etapa 1 · Ligação','Dados inválidos','n']]))}</div>`,
   learn:'Uma ferramenta simples que o time usa vale mais que uma perfeita que ninguém abre. Acertar o processo na planilha facilitou muito a ida para o Salesforce.',
   chips:['Excel','Salesforce','Looker Studio']},
  1:{k:'JEM Systems · 2026',t:'Carteira do vendedor organizada',r:'Contas com próximo passo claro: <b>50% → 96%</b>',
   sub:'Um plano para o vendedor saber quem chamar e por quê, sem se sobrecarregar.',
   v:box('Contas ativas com próximo passo','',bar('Antes','~50%',50,'#b9c0c8')+bar('Depois','96%',96))+`<div style="height:12px"></div>`+box('Tarefas por dia','',`<div class="at" style="border:0;margin:0;padding-top:0">Antes<b>dias com mais de 15</b></div><div class="at">Depois<b>no máximo 10 novas</b></div>`),
-  prob:'Eu cuidava das carteiras dos 4 vendedores que atendia. Este é um dos casos: ele ia bem nas cotações pequenas, mas quase não fechava as grandes. Metade das contas ativas não tinha próximo passo.',
+  prob:'Eu cuidava das carteiras dos 4 vendedores que atendia. Em uma delas, as cotações pequenas iam bem, mas as grandes quase não fechavam, e metade das contas ativas não tinha próximo passo.',
   did:['Cruzei Salesforce e NetSuite para ver onde as vendas se perdiam.','Defini quando voltar a cada conta: 30 dias nas maiores, 60 nas demais.','Criei cerca de 45 tarefas, cada uma com o motivo da ligação.'],
-  big:'50% → 96%',chg:'das contas ativas dele passaram a ter um próximo passo claro.',
-  det:`<h3>Como o plano foi montado</h3>${li(['Usei a definição de conta ativa que o time já conhecia.','Não mexi nas tarefas que ele já tinha.','Só preenchi o contato quando havia evidência de que era a pessoa certa.','Entreguei um guia de uma página, modelos de e-mail e uma visão diária, com uma conversa por semana para acompanhar.'])}`,
+  big:'50% → 96%',chg:'das contas ativas dessa carteira passaram a ter um próximo passo claro.',
+  det:`<h3>Como o plano foi montado</h3>${li(['Usei a definição de conta ativa que o time já conhecia.','Não mexi nas tarefas que já existiam.','Só preenchi o contato quando havia evidência de que era a pessoa certa.','Entreguei um guia de uma página, modelos de e-mail e uma visão diária, com uma conversa por semana para acompanhar.'])}`,
   learn:'Para o vendedor confiar no plano, ele precisava reconhecer os números. E tarefa curta funciona melhor: só o que ajuda na ligação.',
   chips:['Salesforce','NetSuite','Data Loader','IA (Claude)']},
  7:{k:'Sipal · 2026',t:'Relatório de margem por produto',r:'Criado <b>do zero</b> para a diretora comercial',
@@ -166,7 +166,7 @@ pt:{role:'Sales & Revenue Operations',avail:'São Paulo · Disponível agora',
   v:box('Margem por produto','dados fictícios',bar('Produto A','14%',88)+bar('Produto B','8%',52)+bar('Produto C','3%',20,'#a9d3ce')+bar('Produto D','<span class="red">−2%</span>',12,'#d9534f')),
   prob:'Não havia uma visão clara de onde a empresa ganhava ou perdia dinheiro em cada produto.',
   did:['Montei a comparação entre o preço de compra e o de venda, por produto.','Converti as operações em real e em dólar para a mesma moeda.','Incluí frete e outros custos na conta.'],
-  big:'Do zero',chg:'Um relatório para a diretora comercial ver em quais produtos a empresa ganhava e em quais perdia.',
+  dl:1,big:'Do zero',chg:'Um relatório para a diretora comercial ver em quais produtos a empresa ganhava e em quais perdia.',
   det:`<h3>No dia a dia</h3>${li(['Tratava os dados no Power Query todos os dias.','Mantinha os relatórios diários, semanais e quinzenais da diretoria, comercial, trading e financeiro.','Corrigia inconsistências e deixava os relatórios mais simples de usar.'])}`,
   chips:['Excel','Power Query']},
  2:{k:'JEM Systems · 2026',t:'Painel de vendas ao vivo',r:'<b>Cerca de 20 indicadores</b> do vendedor numa página só',
@@ -180,7 +180,7 @@ pt:{role:'Sales & Revenue Operations',avail:'São Paulo · Disponível agora',
   chips:['Salesforce','IA (Claude)']},
  4:{k:'Pipefy · 2025–2026',t:'O plano de receita cabe no time?',r:'Metas e capacidade do time <b>no mesmo lugar</b>',
   sub:'Uma planilha para ver, toda semana, se o time estava no ritmo do plano.',
-  v:box('Ocupação do time','dados fictícios',bar('Consultores de solução','85%',85)+bar('Gerentes de projeto','<span class="red">98%</span>',98,'#d9534f')+bar('Consultores técnicos','60%',60,'#f2c94c')),
+  v:box('Estamos no ritmo do plano?','dados fictícios',bar('Receita','92% da meta',92)+bar('Projetos','78% da meta',78,'#f2c94c')+bar('Capacidade do time','<span class="red">98% em uso</span>',98,'#d9534f')),
   prob:'As metas de receita de 2026 estavam de um lado e a alocação das pessoas do outro. Faltava acompanhar os dois juntos.',
   did:['Criei a planilha de acompanhamento, com meta e realizado toda semana.','Liguei a receita aos dados de alocação: projetos, horas e pessoas.','Ajustei também a planilha de alocação que o time usava no dia a dia.'],
   big:'~150 projetos',chg:'ativos no acompanhamento, usado pelo diretor de RevOps.',
@@ -192,7 +192,7 @@ pt:{role:'Sales & Revenue Operations',avail:'São Paulo · Disponível agora',
   v:box('Como cada mudança é feita','',flow([['Ideia','minha ou dos testes'],['Regras','escritas antes da tela'],['Design','opções lado a lado'],['Teste','um agente usa como se fosse a primeira vez'],['Publicar','só com nota 5 de 5']])),
   prob:'A maioria dos apps de finanças mostra o que você já gastou. Este ajuda a planejar o que vem pela frente.',
   did:['Criei o app sozinho com IA, da ideia até ficar no ar, com login e banco de dados.','Montei um pequeno time de agentes de IA, cada um com seu papel.','Organizo tudo em ciclos de duas semanas, com regras escritas.'],
-  big:'Em uso diário',chg:'Uso todos os dias. Os primeiros testadores de fora entram no início de 2027.',
+  dl:1,big:'Em uso diário',chg:'Uso todos os dias. Os primeiros testadores de fora entram no início de 2027.',
   det:`<h3>O time de agentes de IA</h3>${li(['Produto: regras e prioridades.','Design e textos: telas claras e curtas.','Qualidade: confere os cálculos e testa casos extremos.','Pesquisa: concorrentes e usuários.','Engenharia: código e publicação.'])}`,
   chips:['Next.js','Supabase','Vercel','GitHub','Agentes de IA (Claude)','Trello']}
  }},
@@ -200,7 +200,7 @@ en:{role:'Sales & Revenue Operations',avail:'São Paulo · Available now',
  h:'I find what slows a sales team down and fix it with data, CRM and AI.',
  p:'3+ years in B2B sales teams · English C1',
  talk:'Let’s talk',cv:'Résumé',cvf:'EN',proj:'Projects',back:'← All projects',prev:'← Previous',next:'Next →',
- prob:'The problem',did:'What I did',chg:'What changed',more:'See more details',less:'Show less',learn:'What I learned',
+ prob:'The problem',did:'What I did',chg:'What changed',dlv:'What I delivered',more:'See more details',less:'Show less',learn:'What I learned',
  ctaT:'Want to talk about this?',ctaP:'My email is '+MAIL,
  foot:'The results are real. Screens and tables use fictional data, with no client or colleague names.',
  c:{
@@ -219,24 +219,24 @@ en:{role:'Sales & Revenue Operations',avail:'São Paulo · Available now',
   prob:'The sales team ran on scattered spreadsheets, with no single place for leads, follow-ups and meetings.',
   did:['Organized the lead base with rules and standard fields.','Created a 9-step contact sequence by phone, email and WhatsApp.','Trained the SDRs and helped move everything into Salesforce, which I managed.'],
   big:'Excel → Salesforce',chg:'The process became the team’s standard. I trained 10 SDRs over time.',
-  det:`<h3>What was inside</h3>${li(['Buttons that opened a pre-filled email or WhatsApp chat.','A meetings area that filled in the lead’s details.','Dashboards for the funnel, no-shows and campaigns by region, updated by day or month.','Later, most Marketing and leadership reports in Looker Studio.'])}${img('dash_clean.png','Original Excel dashboard, with fictional data, names and cities')}${img('leadtable.png','Lead base with status, step and channel, with fictional data')}`,
+  det:`<h3>What was inside</h3>${li(['Buttons that opened a pre-filled email or WhatsApp chat.','A meetings area that filled in the lead’s details.','Dashboards for the funnel, no-shows and campaigns by region, updated by day or month.','Later, most Marketing and leadership reports in Looker Studio.'])}<div class="two">${box('Dashboard','rebuilt with fictional data',`<div class="tiles"><div><b>1,240</b>leads worked</div><div><b>96</b>meetings booked</div><div><b>7.7%</b>conversion</div><div><b class="red">23%</b>no-shows</div></div><div class="bh">Meetings by channel</div>`+bar('WhatsApp','44',100)+bar('Phone','41',93)+bar('Email','11',25))}${box('Lead base','fictional data',lead([['Agency A','Step 2 · Phone','Meeting booked',''],['Agency B','Step 3 · WhatsApp','In progress','y'],['Agency C','Step 5 · Email','In progress','y'],['Agency D','Step 6 · Phone','Meeting booked',''],['Agency E','Step 9 · Email','End of sequence','n'],['Agency F','Step 1 · Phone','Invalid data','n']]))}</div>`,
   learn:'A simple tool the team actually uses beats a perfect one nobody opens. Getting the process right in a spreadsheet made the move to Salesforce much easier.',
   chips:['Excel','Salesforce','Looker Studio']},
  1:{k:'JEM Systems · 2026',t:'A clear plan for a rep’s accounts',r:'Accounts with a clear next step: <b>50% → 96%</b>',
   sub:'A plan so the rep knew who to call and why, without being overloaded.',
   v:box('Active accounts with a next step','',bar('Before','~50%',50,'#b9c0c8')+bar('After','96%',96))+`<div style="height:12px"></div>`+box('Tasks per day','',`<div class="at" style="border:0;margin:0;padding-top:0">Before<b>days with more than 15</b></div><div class="at">After<b>10 new ones at most</b></div>`),
-  prob:'I looked after the accounts of the 4 reps I supported. This is one of those cases: he did well on small quotes but rarely closed the large ones. Half of his active accounts had no next step.',
+  prob:'I looked after the accounts of the 4 reps I supported. In one case, small quotes went well but large ones rarely closed, and half of the active accounts had no next step.',
   did:['Crossed Salesforce and NetSuite to see where sales were being lost.','Set when to go back to each account: 30 days for the bigger ones, 60 for the rest.','Created about 45 tasks, each with the reason for the call.'],
-  big:'50% → 96%',chg:'of his active accounts now had a clear next step.',
-  det:`<h3>How the plan was built</h3>${li(['Used the definition of active account the team already knew.','Left the tasks he already had untouched.','Only filled in a contact when there was evidence it was the right person.','Delivered a one-page guide, email templates and a daily view, with a weekly check-in.'])}`,
-  learn:'For the rep to trust the plan, he had to recognize the numbers. And short tasks work better: just what helps on the call.',
+  big:'50% → 96%',chg:'of the active accounts in that book now had a clear next step.',
+  det:`<h3>How the plan was built</h3>${li(['Used the definition of active account the team already knew.','Left the existing tasks untouched.','Only filled in a contact when there was evidence it was the right person.','Delivered a one-page guide, email templates and a daily view, with a weekly check-in.'])}`,
+  learn:'For a rep to trust the plan, the numbers have to look familiar. And short tasks work better: just what helps on the call.',
   chips:['Salesforce','NetSuite','Data Loader','AI (Claude)']},
  7:{k:'Sipal · 2026',t:'Margin report by product',r:'Built <b>from scratch</b> for the sales director',
   sub:'So the company could see which products had good margins and which had poor ones.',
   v:box('Margin by product','fictional data',bar('Product A','14%',88)+bar('Product B','8%',52)+bar('Product C','3%',20,'#a9d3ce')+bar('Product D','<span class="red">−2%</span>',12,'#d9534f')),
   prob:'There was no clear view of where the company was making or losing money on each product.',
   did:['Built the comparison between purchase and sale price, by product.','Brought BRL and USD deals into the same currency.','Included freight and other costs.'],
-  big:'From scratch',chg:'A report for the sales director to see which products were making money and which were losing it.',
+  dl:1,big:'From scratch',chg:'A report for the sales director to see which products were making money and which were losing it.',
   det:`<h3>Day to day</h3>${li(['Cleaned and shaped the data in Power Query every day.','Kept the daily, weekly and biweekly reports for leadership, sales, trading and finance.','Fixed data issues and made the reports easier to use.'])}`,
   chips:['Excel','Power Query']},
  2:{k:'JEM Systems · 2026',t:'Live sales dashboard',r:'<b>About 20 metrics</b> for each rep on one page',
@@ -250,7 +250,7 @@ en:{role:'Sales & Revenue Operations',avail:'São Paulo · Available now',
   chips:['Salesforce','AI (Claude)']},
  4:{k:'Pipefy · 2025–2026',t:'Does the revenue plan fit the team?',r:'Revenue targets and team capacity <b>in one place</b>',
   sub:'A spreadsheet to see, every week, whether the team was on track with the plan.',
-  v:box('Team allocation','fictional data',bar('Solution consultants','85%',85)+bar('Project managers','<span class="red">98%</span>',98,'#d9534f')+bar('Technical consultants','60%',60,'#f2c94c')),
+  v:box('Are we on track with the plan?','fictional data',bar('Revenue','92% of target',92)+bar('Projects','78% of target',78,'#f2c94c')+bar('Team capacity','<span class="red">98% in use</span>',98,'#d9534f')),
   prob:'The 2026 revenue targets were in one place and people’s allocation in another. What was missing was a way to follow both together.',
   did:['Built the tracking spreadsheet, with target vs. actual every week.','Connected revenue to the allocation data: projects, hours and people.','Also improved the allocation spreadsheet the team used day to day.'],
   big:'~150 projects',chg:'tracked. The RevOps director used it.',
@@ -262,7 +262,7 @@ en:{role:'Sales & Revenue Operations',avail:'São Paulo · Available now',
   v:box('How every change gets made','',flow([['Idea','from me or from testing'],['Rules','written before any screen'],['Design','options side by side'],['Test','an agent uses it like a first-timer'],['Launch','only with a 5 out of 5']])),
   prob:'Most finance apps show what you already spent. This one helps you plan ahead.',
   did:['Built the app on my own with AI, from idea to live, with login and database.','Set up a small team of AI agents, each with a clear role.','Run it in two-week cycles, with written rules.'],
-  big:'In daily use',chg:'I use it every day. The first outside testers join in early 2027.',
+  dl:1,big:'In daily use',chg:'I use it every day. The first outside testers join in early 2027.',
   det:`<h3>The team of AI agents</h3>${li(['Product: rules and priorities.','Design and writing: short, clear screens.','Quality: checks calculations and tests edge cases.','Research: competitors and users.','Engineering: code and releases.'])}`,
   chips:['Next.js','Supabase','Vercel','GitHub','AI agents (Claude)','Trello']}
  }}
@@ -281,7 +281,7 @@ const home=u=>`<section class="hero"><div class="who">${FOTO?`<img class="ph" sr
  <div class="lbl">${u.proj}</div><div class="list">${ORDER.map(i=>{const c=u.c[i];return `<a class="card" href="#case/${i}">${TH[i]}<div><div class="k">${c.k}${tag(c)}</div><div class="t">${c.t}</div><div class="r">${c.r}</div></div></a>`}).join('')}</div>`;
 const page=(u,i)=>{const c=u.c[i],n=ORDER.indexOf(i),a=ORDER[n-1],b=ORDER[n+1];
  return `<a class="back" href="#">${u.back}</a><article class="view"><div class="k">${c.k}${tag(c)}</div><h2>${c.t}</h2><p class="sub">${c.sub}</p>
- <div class="cols"><div class="side">${c.v}</div><div class="main"><h3>${u.prob}</h3><p>${c.prob}</p><h3>${u.did}</h3>${li(c.did)}<h3>${u.chg}</h3><div class="big"><b>${c.big}</b><span>${c.chg}</span></div></div></div>
+ <div class="cols"><div class="side">${c.v}</div><div class="main"><h3>${u.prob}</h3><p>${c.prob}</p><h3>${u.did}</h3>${li(c.did)}<h3>${c.dl?u.dlv:u.chg}</h3><div class="big"><b>${c.big}</b><span>${c.chg}</span></div></div></div>
  <details><summary><span class="more">${u.more}</span><span class="less">${u.less}</span></summary><div class="det">${c.det}${c.learn?`<h3>${u.learn}</h3><p>${c.learn}</p>`:''}<div class="chips">${c.chips.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div></details></article>
  <div class="cta"><div><b>${u.ctaT}</b><p>${u.ctaP}</p></div>${btns(u)}</div>
  <div class="nav">${a?`<a href="#case/${a}">${u.prev}</a>`:'<span></span>'}${b?`<a href="#case/${b}">${u.next}</a>`:'<span></span>'}</div>`};

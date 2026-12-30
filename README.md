@@ -8,8 +8,7 @@ I work in Sales and Business Operations: making processes run better, building r
 
 - `index.html`: the whole site (layout, content and the EN/PT switch)
 - `Lucas Medeiros (EN).pdf` and `Lucas Medeiros (PT).pdf`: my CV
-- `Lucas_Medeiros_Portfolio.pdf`: the portfolio as a PDF
-- Images used in the case studies
+- `og.png`: the preview image shown when the link is shared
 
 All data shown in the case studies is anonymized or fictional.
 
